@@ -1,144 +1,402 @@
-# MockMate
+# MockMate – MERN Mock Interview Platform
 
-MockMate is a mock interview practice and live interview booking platform built
-with React, Express, MongoDB, and JWT authentication. Interview feedback uses
-simple keyword matching rules; it is not AI-generated.
+MockMate is a full-stack mock interview practice and live interview booking platform built using **React.js, Node.js, Express.js, MongoDB, and JWT Authentication**.
 
-## Requirements
+It helps users prepare for technical interviews through role-based questions, timed practice sessions, answer saving, performance analytics, and interview booking.
+
+Interview evaluation uses rule-based keyword matching. It is not AI-generated.
+
+## 🌐 Live Application
+
+| Service | URL |
+|---|---|
+| **Frontend (Live Website)** | https://mockmate-frontend-khfi.onrender.com |
+| **Backend (Live API)** | https://mockmate-backend-3y9i.onrender.com |
+| **Backend Health Check** | https://mockmate-backend-3y9i.onrender.com/api/health |
+
+**Live Website:**  
+https://mockmate-frontend-khfi.onrender.com
+
+## ✨ Features
+
+### 1. Authentication
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Protected routes.
+- Role-based access control.
+- Secure admin routes.
+
+### 2. Interview Practice
+- Role-based technical interview questions.
+- Categories and difficulty levels.
+- Timed interview sessions.
+- Automatic timer countdown.
+- Answer autosave.
+- Previous and next question navigation.
+- Automatic submission when time expires.
+
+### 3. Results and Evaluation
+- Automatic answer evaluation using keyword matching.
+- Individual question scores.
+- Overall interview score.
+- Attempted and unanswered question counts.
+- Expected answers and improvement suggestions.
+- Detailed answer review.
+
+### 4. Dashboard and Analytics
+- Total completed interviews.
+- Average score.
+- Best score.
+- Latest interview score.
+- Questions attempted and unanswered.
+- Interview score trends.
+- Role-wise performance.
+- Strong and weak topic analysis.
+- Recent interview activity.
+
+### 5. Question Bank and Bookmarks
+- Browse technical interview questions.
+- View question details.
+- Bookmark questions.
+- Remove saved bookmarks.
+- Explore questions by role and category.
+
+### 6. Interview History
+- View completed interviews.
+- Filter by role, category, and difficulty.
+- Sort interviews by newest or oldest.
+- Pagination.
+- View previous interview results.
+
+### 7. Live Interview Booking
+- Book live interview sessions.
+- Manage booking statuses.
+- Cancel bookings.
+- Duplicate booking protection.
+- Past-date booking protection.
+- User-specific booking access.
+- WhatsApp click-to-chat notification support.
+
+### 8. Admin Panel
+- Protected admin routes.
+- Server-side role verification.
+- Admin dashboard and management functionality.
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- JavaScript
+- Vite
+- React Router
+- Context API
+- Axios
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
+- JWT Authentication
+- bcryptjs
+- Helmet
+- CORS
+
+**Database**
+- MongoDB
+- MongoDB Atlas
+- Mongoose
+
+**Deployment and Tools**
+- Git
+- GitHub
+- Render
+- VS Code
+- npm
+
+## 📁 Project Structure
+
+```text
+MockMate/
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   ├── .env.example
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── seed/
+│   ├── tests/
+│   ├── app.js
+│   ├── server.js
+│   ├── .env.example
+│   └── package.json
+│
+├── .gitignore
+├── README.md
+└── PROJECT_AUDIT_REPORT.md
+```
+
+## ⚙️ Requirements
 
 - Node.js 18 or newer
 - npm
-- A MongoDB Atlas database
-- Git and a GitHub account for deployment
+- MongoDB Atlas account
+- Git
+- GitHub account
 
-## Local setup
+## 💻 Local Installation and Setup
 
-1. Create a MongoDB Atlas database and copy its connection string.
-2. From the project root, copy the example environment files:
+### Step 1: Clone the Repository
 
-   ```powershell
-   Copy-Item server\.env.example server\.env
-   Copy-Item client\.env.example client\.env
-   ```
+```bash
+git clone https://github.com/khushisharma205/mockmate-mock-interview-platform.git
 
-3. Edit `server/.env` and set `MONGODB_URI`. Generate a private JWT secret with:
-
-   ```powershell
-   node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
-   ```
-
-   Put the generated value in `JWT_SECRET`. Keep both `.env` files private.
-   The local CORS origin is `http://localhost:5173`.
-
-4. Open a terminal for the backend:
-
-   ```powershell
-   cd server
-   npm install
-   npm run seed
-   npm run dev
-   ```
-
-5. Open a second terminal for the frontend:
-
-   ```powershell
-   cd client
-   npm install
-   npm run dev
-   ```
-
-6. Visit the Vite URL shown in the client terminal. The backend health endpoint
-   is `http://localhost:5000/api/health`.
-
-Registration always creates a regular user. Admin routes check the user's
-database role on the server; there is no public admin promotion feature.
-
-## Environment variables
-
-### Backend: `server/.env`
-
-- `PORT`: Local API port. Render provides this automatically in production.
-- `MONGODB_URI`: MongoDB Atlas connection string.
-- `JWT_SECRET`: Long, private random value used to sign tokens.
-- `JWT_EXPIRES_IN`: Token lifetime, for example `7d`.
-- `CLIENT_URL`: Exact frontend origin allowed by CORS. Multiple origins can be
-  separated by commas, for example
-  `http://localhost:5173,https://mockmate-client.onrender.com`.
-
-### Frontend: `client/.env`
-
-- `VITE_API_URL`: API base URL, including `/api`. Locally this is
-  `http://localhost:5000/api`.
-
-Vite embeds `VITE_` variables in the browser build. Never put passwords, JWT
-secrets, or other private credentials in frontend environment variables.
-
-## Deploy on Render
-
-Deploy the backend first, then the frontend.
-
-### 1. Backend Web Service
-
-1. In Render, create a **Web Service** connected to the GitHub repository.
-2. Set **Root Directory** to `server`.
-3. Set **Build Command** to `npm install`.
-4. Set **Start Command** to `npm start`.
-5. Add these environment variables in Render:
-   - `MONGODB_URI`: your Atlas connection string.
-   - `JWT_SECRET`: a newly generated private random value.
-   - `JWT_EXPIRES_IN`: `7d`.
-   - `CLIENT_URL`: the exact Render Static Site origin after it is created.
-6. Use `/api/health` as the health check path if configuring one.
-
-Do not set a fixed production `PORT`; the server reads the port supplied by
-Render. Configure Atlas Network Access for the outbound IP addresses supported
-by your Render plan.
-
-### 2. Frontend Static Site
-
-1. In Render, create a **Static Site** using the same GitHub repository.
-2. Set **Root Directory** to `client`.
-3. Set **Build Command** to `npm install && npm run build`.
-4. Set **Publish Directory** to `dist`.
-5. Add the build environment variable `VITE_API_URL` with the backend URL and
-   `/api`, for example `https://mockmate-api.onrender.com/api`.
-6. Add a rewrite rule from `/*` to `/index.html` with status `200` so React
-   Router routes work when opened directly.
-7. Copy the Static Site origin (without a trailing slash) into the backend's
-   `CLIENT_URL` variable. For local testing as well, use a comma-separated list.
-
-After changing a Render environment variable, redeploy the relevant service.
-The backend must be running and its CORS origin must match the frontend origin.
-
-## WhatsApp notifications
-
-The app creates a `wa.me` click-to-chat link when a booking includes a valid
-WhatsApp number. An admin can open the link and press **Send** to notify the
-user. This is a manual fallback; it does not send messages automatically.
-Automatic sending would require a configured WhatsApp Cloud API account and
-credentials on the backend.
-
-## Push to GitHub
-
-The project is already a Git repository. Check that `.env` files are ignored
-before staging:
-
-```powershell
-git status --short
-git check-ignore server/.env client/.env
-git add .
-git status
-git commit -m "Complete MockMate platform"
-git push origin main
+cd mockmate-mock-interview-platform
 ```
 
-If `git remote -v` shows no remote, create an empty GitHub repository and add
-its URL before pushing:
+### Step 2: Backend Setup
 
-```powershell
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+```bash
+cd server
+
+npm install
 ```
 
-Never commit `.env` files or paste their contents into GitHub, chat, or issue
-reports.
+Create the backend environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure `server/.env`:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_jwt_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+```
+
+Generate a secure JWT secret:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
+
+Seed the interview questions:
+
+```bash
+npm run seed
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+Backend runs at:
+
+`http://localhost:5000`
+
+Health check:
+
+`http://localhost:5000/api/health`
+
+### Step 3: Frontend Setup
+
+Open a second terminal:
+
+```bash
+cd client
+
+npm install
+```
+
+Create the frontend environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure `client/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend runs at:
+
+`http://localhost:5173`
+
+## 🔐 Environment Variables
+
+### Backend Environment
+
+| Variable | Description |
+|---|---|
+| PORT | Backend server port |
+| MONGODB_URI | MongoDB Atlas connection string |
+| JWT_SECRET | Private JWT signing secret |
+| JWT_EXPIRES_IN | JWT token expiration |
+| CLIENT_URL | Allowed frontend origin for CORS |
+
+Multiple frontend origins can be separated by commas.
+
+Example:
+
+```env
+CLIENT_URL=http://localhost:5173,https://mockmate-frontend-khfi.onrender.com
+```
+
+### Frontend Environment
+
+| Variable | Description |
+|---|---|
+| VITE_API_URL | Backend API base URL |
+
+Production value:
+
+```env
+VITE_API_URL=https://mockmate-backend-3y9i.onrender.com/api
+```
+
+**Security Note:** Never commit `.env` files, database credentials, or JWT secrets to GitHub. Frontend environment variables prefixed with `VITE_` are exposed in the browser and must never contain private credentials.
+
+## 🚀 Production Deployment – Render
+
+MockMate is deployed using Render.
+
+### Backend Deployment
+
+- Service Type: Web Service
+- Runtime: Node.js
+- Root Directory: `server`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Database: MongoDB Atlas
+
+Production environment variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_jwt_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=https://mockmate-frontend-khfi.onrender.com
+```
+
+Render automatically provides the production PORT.
+
+Backend URL:
+
+https://mockmate-backend-3y9i.onrender.com
+
+### Frontend Deployment
+
+- Service Type: Static Site
+- Root Directory: `client`
+- Build Command: `npm install && npm run build`
+- Publish Directory: `dist`
+
+Frontend environment variable:
+
+```env
+VITE_API_URL=https://mockmate-backend-3y9i.onrender.com/api
+```
+
+For React Router direct URLs and page refreshes, configure this Render rewrite:
+
+| Source | Destination | Action |
+|---|---|---|
+| `/*` | `/index.html` | Rewrite (200) |
+
+Frontend URL:
+
+https://mockmate-frontend-khfi.onrender.com
+
+## 🧪 Testing and Quality Assurance
+
+The project has undergone functional and API testing.
+
+Verified checks include:
+
+- Backend automated tests: 37 passed.
+- Frontend production build: successful.
+- User registration and login.
+- JWT authentication and protected routes.
+- Admin authorization.
+- Interview timer and timeout submission.
+- Answer autosave across navigation and refresh.
+- Interview result calculation.
+- Dashboard statistics and analytics.
+- Interview history filters, sorting, and pagination.
+- Bookmark creation and removal.
+- Booking cancellation.
+- Duplicate and past-date booking protection.
+- User booking ownership and access protection.
+- Invalid and expired JWT handling.
+- Responsive layouts for desktop, tablet, and mobile.
+
+### Live Application Verification
+
+The deployed application was tested successfully for:
+
+- Registration and login.
+- Dashboard loading.
+- Practice interview completion.
+- Result generation.
+- Saving completed interview results.
+- Dashboard statistics and analytics updates.
+
+## 📱 WhatsApp Notifications
+
+The application generates a WhatsApp click-to-chat link for bookings with a valid WhatsApp number.
+
+An admin can open the link and manually send a notification.
+
+Automatic WhatsApp messaging is not enabled. It would require WhatsApp Cloud API configuration and backend credentials.
+
+## 🔒 Security
+
+- Password hashing with bcrypt.
+- JWT-based authentication.
+- Protected API routes.
+- Server-side role verification.
+- User-specific data access.
+- Helmet security headers.
+- CORS origin restrictions.
+- Input and booking validation.
+- Environment variables for sensitive credentials.
+
+## 👩‍💻 Author
+
+**Khushi Kumari**
+
+MCA Graduate | Full Stack Developer
+
+**GitHub:**  
+https://github.com/khushisharma205
+
+## 📄 License
+
+This project is developed for learning, interview preparation, and portfolio demonstration purposes.
